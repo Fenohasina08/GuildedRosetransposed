@@ -25,8 +25,13 @@ final class Quality
 
     public static function decrease(Item $item): void
     {
+        self::decreaseBy($item, 1);
+    }
+
+    public static function decreaseBy(Item $item, int $amount): void
+    {
         if ($item->quality > self::MIN) {
-            $item->quality--;
+            $item->quality = max(self::MIN, $item->quality - $amount);
         }
     }
 }
